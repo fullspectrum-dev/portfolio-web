@@ -1,0 +1,197 @@
+.top {
+  padding-block: clamp(8rem, 15vw, 15rem) clamp(4rem, 8vw, 8rem);
+}
+.title {
+  font-size: clamp(3rem, 10.5vw, 13rem);
+}
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem clamp(1.75rem, 4vw, 4rem);
+  margin-top: clamp(2rem, 4vw, 4rem);
+}
+.jump a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+}
+.jump a::before,
+.gets li::before {
+  content: "";
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--kumkum);
+}
+.jump a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--marigold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+.group {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem) 1.5rem;
+  padding-block: clamp(3rem, 6vw, 6rem) clamp(5rem, 10vw, 10rem);
+  scroll-margin-top: 4rem;
+}
+.head {
+  position: relative;
+  padding-top: clamp(2.5rem, 4vw, 4rem);
+}
+/* The line that starts every group. */
+.head::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--marigold);
+}
+.name {
+  margin-left: -0.05em;
+  font-size: clamp(4.5rem, 15vw, 17rem);
+  font-weight: 800;
+  font-stretch: 80%;
+  letter-spacing: -0.055em;
+  line-height: 0.82;
+}
+.main .name {
+  margin-left: -0.018em;
+  font-size: clamp(8.5rem, 40vw, 20rem);
+  font-stretch: 76%;
+}
+.note {
+  margin-top: 1.25rem;
+  color: var(--quiet);
+}
+.kolam {
+  width: min(100%, 22rem);
+}
+.services {
+  display: grid;
+  gap: 1.5rem;
+}
+.services dd {
+  margin-top: 0.4rem;
+}
+.facts {
+  display: grid;
+  gap: 2.75rem 1.5rem;
+}
+.facts h3 {
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+/* What you get: every part is a dot, and one line connects them. */
+.gets {
+  margin-top: 1.25rem;
+}
+.gets li {
+  position: relative;
+  display: flex;
+  gap: 1.1rem;
+  padding-bottom: 1.1rem;
+  max-width: 42ch;
+}
+.gets li::before {
+  position: relative;
+  z-index: 1;
+  margin-top: 0.4rem;
+}
+.gets li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(0.375rem - 1px);
+  top: 0.8rem;
+  bottom: -0.8rem;
+  width: 2px;
+  background: var(--marigold);
+}
+.price {
+  font-size: 1.15em;
+}
+.ask {
+  justify-self: start;
+}
+
+.contact {
+  padding-block: clamp(4rem, 8vw, 8rem) var(--section);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 2.5rem;
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+
+@media (min-width: 48rem) {
+  .group {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  /* Add AI: the name takes the whole width, the kolam is big. */
+  .main .head {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+  .main .name {
+    font-size: clamp(14rem, 32vw, 38rem);
+    line-height: 0.78;
+  }
+  .main .note {
+    padding-bottom: 0.5rem;
+  }
+  .main .services {
+    grid-column: 1 / span 5;
+    grid-row: 2;
+  }
+  .main .kolam {
+    grid-column: 7 / -1;
+    grid-row: 2 / span 2;
+    width: 100%;
+    position: sticky;
+    top: 5rem;
+  }
+  .main .facts {
+    grid-column: 1 / span 5;
+    grid-row: 3;
+  }
+
+  /* Build and Grow: name and kolam stay on the left while the facts scroll. */
+  .group:not(.main) .head {
+    grid-column: 1 / -1;
+  }
+  .group:not(.main) .kolam {
+    grid-column: 1 / span 4;
+    grid-row: 2 / span 2;
+    width: 100%;
+    max-width: 24rem;
+  }
+  .group:not(.main) .services,
+  .group:not(.main) .facts {
+    grid-column: 6 / -1;
+  }
+}
+
+@media (min-width: 64rem) {
+  .group:not(.main) .services {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+  .group:not(.main) .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .group:not(.main) .price {
+    align-self: center;
+  }
+}

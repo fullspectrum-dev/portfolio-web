@@ -1,0 +1,50 @@
+.hero {
+  position: relative;
+  container-type: inline-size;
+  padding-block: clamp(0.75rem, 1.2vw, 1.5rem) clamp(4rem, 9vw, 9rem);
+}
+
+/* 1em of each line = the page width divided by the measured width of its words. */
+.headline {
+  font-weight: 800;
+  line-height: 0.87;
+  white-space: nowrap;
+  text-wrap: nowrap;
+}
+.top,
+.start,
+.middle,
+.end {
+  display: block;
+  letter-spacing: -0.045em;
+}
+.start {
+  font-size: calc(100cqi / 3.36);
+  font-stretch: 100%;
+  line-height: 0.84;
+}
+.middle {
+  font-size: calc(100cqi / 5.93);
+  font-stretch: 75%;
+}
+.end {
+  font-size: calc(100cqi / 5.93);
+  font-stretch: 75%;
+}
+
+@media (min-width: 40rem) {
+  .top {
+    font-size: calc(100cqi / 8.54);
+    font-stretch: 75%;
+  }
+  .start,
+  .middle {
+    display: inline;
+    font: inherit;
+    letter-spacing: inherit;
+  }
+  .end {
+    font-size: calc(100cqi / 7.76);
+    font-stretch: 100%;
+  }
+}

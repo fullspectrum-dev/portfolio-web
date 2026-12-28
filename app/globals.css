@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+:root {
+  --night: #101329;
+  --night-2: #191d3a;
+  --rice: #f4f2ec;
+  --haze: #a9abc6;
+  --marigold: #ffb21a;
+  --kumkum: #ff4b33;
+
+  --gutter: clamp(1.25rem, 4.5vw, 5rem);
+  --section: clamp(6rem, 13vw, 13rem);
+  --ease-line: cubic-bezier(0.65, 0, 0.25, 1);
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-night: var(--night);
+  --color-night-2: var(--night-2);
+  --color-rice: var(--rice);
+  --color-haze: var(--haze);
+  --color-marigold: var(--marigold);
+  --color-kumkum: var(--kumkum);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --font-head: var(--font-bricolage);
+  --font-sans: var(--font-hind);
+}
+
+@layer base {
+  html {
+    background: var(--night);
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-hind), system-ui, sans-serif;
+    font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-bricolage), system-ui, sans-serif;
+    font-weight: 750;
+    letter-spacing: -0.035em;
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+  ::selection { background: var(--marigold); color: var(--night); }
+  button { cursor: pointer; }
+}
+
+@layer components {
+  /* Surfaces: each sets its own text, quiet text, focus and kolam colours. */
+  .on-night, body {
+    --fg: var(--rice); --quiet: var(--haze); --focus: var(--marigold);
+    --kolam-line: var(--marigold); --kolam-dot: var(--kumkum);
+    --btn-bg: var(--marigold); --btn-fg: var(--night);
+    color: var(--fg);
+  }
+  .on-marigold {
+    --fg: var(--night); --quiet: var(--night); --focus: var(--night);
+    --kolam-line: var(--night); --kolam-dot: var(--kumkum);
+    --btn-bg: var(--night); --btn-fg: var(--rice);
+    background: var(--marigold); color: var(--fg); color-scheme: light;
+  }
+  .on-rice {
+    --fg: var(--night); --quiet: color-mix(in oklab, var(--night) 78%, var(--rice)); --focus: var(--night);
+    --kolam-line: var(--night); --kolam-dot: var(--kumkum);
+    --btn-bg: var(--night); --btn-fg: var(--rice);
+    background: var(--rice); color: var(--fg); color-scheme: light;
+  }
+
+  .wrap { padding-inline: var(--gutter); width: 100%; }
+  .section { position: relative; padding-block: var(--section); }
+
+  /* Skipped until SectionsWhenIdle marks them ready. Not when a link like /#contact needs the real heights. */
+  @media (scripting: enabled) {
+    main:not(:has(:target)) > [data-section]:not([data-section="hero"], [data-ready]) {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 60rem;
+    }
+  }
+
+  /* Type. font-stretch 75% to 100% is the width axis of Bricolage. */
+  .type-giant, .type-large, .type-medium {
+    font-family: var(--font-bricolage), system-ui, sans-serif;
+    font-weight: 780;
+    letter-spacing: -0.045em;
+    line-height: 0.92;
+  }
+  .type-giant { font-size: clamp(3rem, 11vw, 12rem); font-stretch: 82%; }
+  .type-large { font-size: clamp(2.5rem, 6.6vw, 7rem); font-stretch: 88%; }
+  .type-medium { font-size: clamp(1.5rem, 2.4vw, 2.5rem); letter-spacing: -0.025em; line-height: 1.08; }
+  .quiet { color: var(--quiet); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 3.5rem; padding: 0.5rem 1.6rem;
+    border: 2px solid var(--btn-bg); border-radius: 12px;
+    background: var(--btn-bg); color: var(--btn-fg);
+    font-weight: 600; line-height: 1.2; text-align: center;
+    transition: transform 0.2s var(--ease-out);
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(1px); }
+  .btn-quiet { background: transparent; color: var(--fg); border-color: currentColor; }
+  .link {
+    text-decoration: underline; text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em; text-decoration-color: var(--kolam-line);
+  }
+
+  .kolam { display: block; width: 100%; height: auto; overflow: visible; }
+  .kolam-line { fill: none; stroke: var(--kolam-line); stroke-linecap: round; stroke-linejoin: round; }
+  .kolam-dot { fill: var(--kolam-dot); }
+  .kolam-draw .kolam-line {
+    stroke-dasharray: 1;
+    animation: draw-line var(--draw-time, 2.4s) var(--ease-line) both;
+  }
+}
+
+@keyframes draw-line { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

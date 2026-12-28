@@ -1,0 +1,44 @@
+.section { overflow: clip; }
+
+.steps {
+  position: relative;
+  margin-top: clamp(3rem, 7vw, 7rem);
+}
+.drawing { display: block; overflow: visible; }
+.line {
+  fill: none;
+  stroke: var(--kolam-line);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--drawn, 1));
+}
+.dot {
+  fill: var(--kolam-dot);
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(clamp(0.5, (var(--drawn, 1) - var(--at)) * 25 + 0.5, 1));
+}
+
+.list p { margin-top: 0.75rem; max-width: 26ch; }
+
+/* Phone: the line runs down, one row of 11rem for each dot. */
+.across { display: none; }
+.down { position: absolute; left: 0; top: 0; width: 4.89rem; height: 44rem; }
+.down .line { stroke-width: 5.5; }
+.list { display: grid; grid-auto-rows: 11rem; padding-left: 6.5rem; }
+.list li { padding-top: 0.9rem; }
+
+@media (min-width: 900px) {
+  .down { display: none; }
+  .across { display: block; width: 100%; height: auto; }
+  .list {
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: auto;
+    padding: 0;
+    margin-top: clamp(2.5rem, 5vw, 5rem);
+  }
+  .list li { padding: 0 1.75rem 0 0; }
+  .list p { font-size: 1.125em; }
+}

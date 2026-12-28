@@ -1,0 +1,225 @@
+/*
+ * The field sits on the marigold line. The line runs on and touches the top of the kolam,
+ * so the name and the drawing are one line.
+ * --k is the width of the kolam. Its top point is always 36/1140 below the top of its box.
+ */
+.maker {
+  --k: min(calc(100cqi + var(--gutter) * 1.7), 40rem);
+  --line: calc(var(--k) * var(--stroke) / 1140);
+  --label: 1.75rem;
+  --field: 4.25rem;
+  --turn: 6rem;
+  --top: calc(var(--label) + var(--field));
+  margin-top: clamp(1.5rem, 2.4vw, 2.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.form {
+  position: relative;
+  height: calc(var(--top) + var(--turn));
+}
+.label {
+  display: block;
+  height: var(--label);
+  line-height: 1.4;
+  color: var(--quiet);
+  transition: color 0.2s var(--ease-out);
+}
+.limit {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-size: 0.9375rem;
+  line-height: calc(1.4 * 1.0625rem);
+}
+.form:focus-within .label {
+  color: var(--fg);
+}
+.field {
+  position: relative;
+  z-index: 1;
+  height: var(--field);
+  container-type: inline-size;
+}
+.input {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin-left: -0.04em;
+  padding: 0 0 calc(var(--line) * 1.5) 0.04em;
+  background: transparent;
+  color: var(--fg);
+  caret-color: var(--marigold);
+  font-family: var(--font-bricolage), var(--font-hind), system-ui, sans-serif;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  /* A longer name gets smaller letters, so all of it can be seen. */
+  font-size: clamp(1.0625rem, calc(96cqi / var(--wide)), calc(var(--field) * var(--tall)));
+  text-overflow: ellipsis;
+}
+.input::placeholder {
+  color: var(--haze);
+  opacity: 1;
+}
+/* Focus: the line under the field gets thick. */
+.input:focus-visible {
+  outline: 3px solid transparent;
+}
+.field::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: calc(var(--turn) / 2);
+  bottom: calc(var(--line) * -1.15);
+  height: calc(var(--line) * 2.3);
+  border-radius: 99px;
+  background: var(--marigold);
+  transform: scaleY(0);
+  transition: transform 0.2s var(--ease-out);
+}
+.field:focus-within::after {
+  transform: none;
+}
+
+/* On a phone the line turns around the button and comes back to the kolam. */
+.thread::before,
+.thread::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--top) - var(--line) / 2);
+  border: 0 solid var(--marigold);
+  pointer-events: none;
+}
+.thread::before {
+  left: 0;
+  right: 40%;
+  border-top-width: var(--line);
+  border-radius: 99px 0 0 99px;
+}
+.thread::after {
+  left: 50%;
+  right: 0;
+  height: calc(var(--turn) + var(--line));
+  border-width: var(--line) var(--line) var(--line) 0;
+  border-radius: 0 calc(var(--turn) / 2) calc(var(--turn) / 2) 0;
+}
+.draw {
+  position: absolute;
+  left: 0;
+  top: calc(var(--top) + (var(--turn) - 3.5rem) / 2);
+}
+
+.stage {
+  position: relative;
+  width: var(--k);
+  margin-top: calc(var(--k) * -36 / 1140);
+  justify-self: center;
+}
+.join {
+  position: absolute;
+  inset: 0;
+}
+
+.actions {
+  position: relative;
+  min-height: 3.75rem;
+  margin-top: 0.5rem;
+}
+.buttons {
+  display: flex;
+  gap: 0.75rem;
+  animation: arrive 0.5s var(--ease-out) 0.6s both;
+}
+.buttons > * {
+  padding-inline: 1rem;
+}
+.buttons > :last-child {
+  flex: 1;
+}
+.note {
+  position: absolute;
+  top: 100%;
+  margin-top: 0.4rem;
+}
+.copy {
+  margin-top: 2.75rem;
+  max-width: 17em;
+  text-wrap: balance;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+@media (min-width: 40rem) {
+  .buttons > :last-child {
+    flex: none;
+  }
+}
+
+@media (min-width: 60rem) {
+  .maker {
+    --k: min(60vw, max(100svh, 40rem), 68rem);
+    --field: clamp(5rem, 7vw, 7.5rem);
+    --bleed: calc(var(--gutter) * 0.7);
+    grid-template-columns: minmax(0, 1fr) var(--k);
+    grid-template-rows: auto auto 1fr;
+    margin-right: calc(var(--bleed) * -1);
+  }
+  .form {
+    height: calc(var(--top) + 5.75rem);
+  }
+  .field {
+    width: calc(100% + var(--k) * 0.42);
+  }
+  .field::after {
+    right: 0;
+    bottom: calc(var(--line) * -1);
+    height: calc(var(--line) * 2);
+  }
+  .limit {
+    right: calc(var(--k) * -0.42);
+  }
+  .thread::before {
+    right: calc(var(--k) * -0.5);
+  }
+  .thread::after {
+    display: none;
+  }
+  .draw {
+    top: calc(var(--top) + 1.75rem);
+  }
+  .stage {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    margin-top: calc(var(--top) - var(--k) * 36 / 1140);
+  }
+  .actions {
+    margin-top: 0.5rem;
+  }
+  .buttons {
+    flex-wrap: wrap;
+  }
+  .buttons > * {
+    padding-inline: 1.35rem;
+  }
+  .copy {
+    align-self: end;
+    margin: 0;
+    max-width: 12em;
+    font-size: clamp(1.75rem, 2.9vw, 3.25rem);
+  }
+}
+
+/* The field needs JavaScript. Without it, show only the line and the kolam. */
+@media (scripting: none) {
+  .label,
+  .field,
+  .draw {
+    visibility: hidden;
+  }
+}

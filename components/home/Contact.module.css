@@ -1,0 +1,273 @@
+.grid {
+  display: grid;
+  gap: 4rem;
+  margin-top: clamp(3rem, 7vw, 7rem);
+}
+
+.form {
+  --rail: 3rem;
+  --gap: 1rem;
+  min-width: 0;
+}
+
+.question {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  column-gap: var(--gap);
+}
+
+/* The rail: a loop around a dot, then a straight line to the next one. */
+.rail {
+  display: flex;
+  flex-direction: column;
+}
+.question:nth-child(even) .loop {
+  transform: scaleX(-1);
+}
+.loop {
+  flex: none;
+  width: 100%;
+  overflow: visible;
+  fill: none;
+  stroke-width: calc(4px * 64 / var(--rail-px, 48));
+}
+.loop circle {
+  fill: var(--kumkum);
+}
+.track {
+  stroke: color-mix(in oklab, var(--haze) 38%, var(--night));
+}
+.line {
+  stroke: var(--marigold);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.7s var(--ease-line);
+}
+.stem,
+.send::before {
+  position: relative;
+  flex: 1;
+  align-self: center;
+  width: 4px;
+  background: color-mix(in oklab, var(--haze) 38%, var(--night));
+}
+.stem::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--marigold);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.4s var(--ease-line) 0.6s;
+}
+.question[data-joined="true"] .line {
+  stroke-dashoffset: 0;
+}
+.question[data-joined="true"] .stem::after {
+  transform: scaleY(1);
+}
+
+.body {
+  min-width: 0;
+  padding-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+.label {
+  display: flex;
+  align-items: center;
+  /* The same height as the loop, so the words sit level with the dot. */
+  min-height: calc(var(--rail) * 96 / 64);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: clamp(1.75rem, 3.1vw, 3.5rem);
+  font-stretch: 90%;
+  font-weight: 680;
+  letter-spacing: -0.03em;
+  line-height: 1.06;
+}
+
+.input {
+  display: block;
+  width: 100%;
+  min-height: 3.5rem;
+  margin-top: 0.25rem;
+  padding: 0.5rem 0;
+  border: 0;
+  border-bottom: 2px solid var(--haze);
+  border-radius: 0;
+  background: transparent;
+  color: var(--rice);
+  font-size: clamp(1.25rem, 1.8vw, 1.75rem);
+  line-height: 1.4;
+  caret-color: var(--marigold);
+}
+.input:focus-visible {
+  border-bottom-color: var(--marigold);
+  outline-offset: 6px;
+}
+.input[aria-invalid="true"] {
+  border-bottom: 4px solid var(--marigold);
+}
+textarea.input {
+  resize: vertical;
+  field-sizing: content;
+  min-height: 7.5rem;
+}
+
+.hint {
+  margin-top: 0.25rem;
+}
+.choices {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+.choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 4rem;
+  padding: 0.75rem 1.25rem;
+  border: 2px solid var(--haze);
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: clamp(1.125rem, 1.4vw, 1.375rem);
+  line-height: 1.25;
+  -webkit-tap-highlight-color: transparent;
+}
+.choice:hover {
+  border-color: var(--rice);
+  background: var(--night-2);
+}
+.choice:has(:checked) {
+  border-color: var(--marigold);
+  background: var(--marigold);
+  color: var(--night);
+  font-weight: 600;
+}
+.choice:has(:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+.pick {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+/* A ring that gets its dot when chosen. */
+.choice::before {
+  content: "";
+  flex: none;
+  width: 1.5rem;
+  aspect-ratio: 1;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+.choice::after {
+  content: "";
+  position: absolute;
+  left: calc(1.25rem + 0.4rem);
+  width: 0.7rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--kumkum);
+  transform: scale(0);
+  transition: transform 0.25s var(--ease-out);
+}
+.choice:has(:checked)::after {
+  transform: scale(1);
+}
+
+.error {
+  font-weight: 600;
+}
+.error:not(:empty) {
+  padding-top: 0.75rem;
+}
+
+/* The line ends at the button. */
+.send {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  padding-left: calc(var(--rail) + var(--gap));
+}
+.send::before,
+.send::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(var(--rail) / 2 - 2px);
+  width: calc(var(--rail) / 2 + var(--gap) + 2px);
+  height: calc(1.75rem + 2px);
+  border: solid color-mix(in oklab, var(--haze) 38%, var(--night));
+  border-width: 0 0 4px 4px;
+  background: none;
+}
+.send::after {
+  border-color: var(--marigold);
+  opacity: 0;
+  transition: opacity 0.2s linear;
+}
+.question[data-joined="true"]:nth-last-child(2) ~ .send::after {
+  opacity: 1;
+  transition-delay: 0.95s;
+}
+.send p {
+  max-width: 17rem;
+  line-height: 1.35;
+}
+
+.direct {
+  font-style: normal;
+}
+.phone {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 3rem;
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-size: clamp(1.75rem, 3.1vw, 3.5rem);
+  font-stretch: 88%;
+  font-weight: 680;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+.phone:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--marigold);
+  text-decoration-thickness: 4px;
+  text-underline-offset: 0.2em;
+}
+
+@media (min-width: 640px) {
+  .choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+  .form {
+    --rail: 4rem;
+    --rail-px: 64;
+    --gap: 1.5rem;
+    grid-column: span 8;
+  }
+  .direct {
+    grid-column: 10 / span 3;
+  }
+  .phone {
+    min-height: 6rem;
+    font-size: clamp(1.5rem, 2.1vw, 2.5rem);
+    white-space: nowrap;
+  }
+}
