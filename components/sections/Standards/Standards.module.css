@@ -1,0 +1,115 @@
+.mark {
+  width: 4rem;
+  aspect-ratio: 1;
+  background-color: var(--color-orange);
+}
+
+.line {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--fg) transparent;
+}
+
+/* The line touches both screen edges, so the focus frame goes inside. */
+.line:focus-visible {
+  outline-offset: -2px;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  padding: 0 1rem 1.5rem;
+}
+
+.cards {
+  --gap: 1.25rem;
+  display: flex;
+  flex: none;
+  gap: var(--gap);
+}
+
+/* ---------------- With motion: line-motion.ts moves the track ---------------- */
+
+/* pan-y: up and down still scrolls the page, sideways drags the cards. */
+.line[data-live] {
+  overflow-x: clip;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+.line[data-dragging] {
+  cursor: grabbing;
+}
+
+.line[data-live] .track {
+  padding-right: 0;
+  will-change: transform;
+}
+
+/* The gap after the last card, so every list is as wide as one full round. */
+.line[data-live] .cards {
+  padding-right: var(--gap);
+}
+
+/* In the space below the line, so the page does not get longer. */
+.control {
+  position: absolute;
+  top: 100%;
+  right: 0;
+}
+
+/* ---------------- Card ---------------- */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: none;
+  width: 19rem;
+  min-height: 20rem;
+  padding: 1.5rem;
+  background-color: var(--color-paper-raised);
+}
+
+/* Full width of the card, up to its edges. */
+.picture {
+  width: calc(100% + 3rem);
+  max-width: none;
+  height: auto;
+  margin: -1.5rem -1.5rem 1.5rem;
+}
+
+.onDark,
+:global(html[data-mode="dark"]) .onLight {
+  display: none;
+}
+
+:global(html[data-mode="dark"]) .onDark {
+  display: block;
+}
+
+:global(html[data-mode="dark"]) .card {
+  background-color: var(--color-ink-raised);
+}
+
+@media (width >= 768px) {
+  .mark {
+    width: 8rem;
+  }
+
+  .track {
+    padding: 0 2.5rem 2rem;
+  }
+
+  .cards {
+    --gap: 2.5rem;
+  }
+
+  .card {
+    width: 27.5rem;
+    min-height: 22.5rem;
+  }
+}

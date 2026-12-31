@@ -1,0 +1,80 @@
+.panel {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transform: translateX(100%);
+  transition:
+    transform 0.45s var(--ease-expo),
+    display 0.45s allow-discrete,
+    overlay 0.45s allow-discrete;
+
+  @media (width >= 768px) {
+    width: max(50%, 40rem);
+  }
+}
+
+.panel::backdrop {
+  background-color: var(--color-ink);
+  opacity: 0;
+  transition:
+    opacity 0.45s,
+    display 0.45s allow-discrete,
+    overlay 0.45s allow-discrete;
+}
+
+.panel[open] {
+  transform: none;
+  transition-duration: 0.7s;
+
+  @starting-style {
+    transform: translateX(100%);
+  }
+}
+
+.panel[open]::backdrop {
+  opacity: 0.6;
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+/* Stays in reach while the panel scrolls. */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+/* The page behind an open panel does not scroll, and does not jump when the scrollbar goes.
+   PanelControl measures --scrollbar. */
+html:has(.panel[open]) {
+  overflow: hidden;
+  padding-right: var(--scrollbar, 0px);
+}
+
+/* JavaScript off: plain text blocks under the cards. */
+@media (scripting: none) {
+  .panel {
+    display: block;
+    position: static;
+    height: auto;
+    margin: 0 0 2.5rem auto;
+    border-top: 1px solid var(--line);
+    transform: none;
+  }
+
+  .bar {
+    position: static;
+  }
+
+  .bar button,
+  .picture {
+    display: none;
+  }
+}

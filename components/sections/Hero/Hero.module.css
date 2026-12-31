@@ -1,0 +1,293 @@
+/*
+ * Stacked on phones. From 768px the card and the text stand side by side.
+ * --u is the design unit of the active layout, so each one scales as a whole.
+ * The card is at the left, all text shares one left edge at the right: --text. Stacked: card first.
+ * --card is its width; the height is 1.175 times that. --top is the headline position.
+ */
+.hero {
+  --u: 1rem;
+  --foot: 9rem;
+  --card: min(60vw, 34svh);
+  --top: calc(var(--u) * 5.5 + var(--card) * 1.175 + var(--u) * 2);
+  --text: calc(var(--u) * 43.5);
+  --height: max(100svh, calc(var(--top) + var(--u) * 19 + var(--foot)));
+
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  height: var(--height);
+}
+
+/* Here the two buttons do not fit side by side. */
+@media (width < 360px) {
+  .hero {
+    --foot: 13rem;
+  }
+}
+
+@media (width >= 768px) {
+  .hero {
+    --u: calc(100vw / 24.375);
+  }
+}
+
+/* ---------------------------------------------------------------- photo */
+
+/* The card is a finished picture with its own frame and badges: no mask, no crop. */
+.photo {
+  position: absolute;
+  z-index: 0;
+  top: calc(var(--u) * 5.5);
+  left: 1rem;
+  width: var(--card);
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* A little gray, so the warm colours fit the page. */
+  filter: grayscale(0.65);
+}
+
+/* ----------------------------------------------------------------- text */
+
+.copy {
+  position: absolute;
+  z-index: 1;
+  top: var(--top);
+  left: 1rem;
+  right: 1rem;
+}
+
+.title {
+  font-size: clamp(44px, calc(var(--u) * 4), 200px);
+}
+
+/* One word on each line. */
+.line {
+  display: block;
+  width: min-content;
+}
+
+.lead {
+  max-width: 18rem;
+  margin-top: 1.5rem;
+}
+
+.time {
+  display: none;
+}
+
+/* --------------------------------------------------------------- bottom */
+
+.bottom {
+  position: absolute;
+  z-index: 1;
+  inset: auto 1rem 1.5rem;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 1.25rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.actions > a {
+  flex: 1 1 calc(50% - 0.25rem);
+  min-width: max-content;
+  gap: 0.5rem;
+  padding-inline: 0.75rem;
+}
+
+.names {
+  display: flex;
+  margin-inline: -1rem;
+  padding-inline: 1rem;
+  overflow: clip;
+  white-space: nowrap;
+}
+
+/* The motion puts a copy behind it, so the last gap is part of the track. */
+.track {
+  display: flex;
+  flex: none;
+  gap: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+/* When the line stands still, all names must fit. */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .track {
+    flex: 1;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    padding-right: 0;
+  }
+}
+
+.rotator {
+  display: none;
+}
+
+@media (width >= 768px) {
+  .copy,
+  .photo {
+    left: 2.5rem;
+  }
+
+  .bottom {
+    inset: auto 2.5rem 2.5rem;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .actions {
+    flex-wrap: nowrap;
+    gap: 1.25rem;
+  }
+
+  .actions > a {
+    flex: none;
+    gap: 1rem;
+    padding-inline: 1.5rem;
+  }
+
+  .names {
+    display: none;
+  }
+
+  .rotator {
+    display: flex;
+    gap: 0.75rem;
+  }
+}
+
+/* --------------------------------------------------------- upright tablet */
+
+@media (width >= 768px) and (orientation: portrait) {
+  .hero {
+    --card: 44vw;
+    --height: max(100svh, 52rem);
+    --top: calc((var(--height) - var(--card) * 1.175) / 2 - 2vw);
+  }
+
+  .photo {
+    top: calc(var(--top) + 1vw);
+  }
+
+  .copy {
+    left: 52vw;
+  }
+
+  .title {
+    font-size: 11vw;
+  }
+}
+
+/* ----------------------------------------------------------------- wide */
+
+@media (width >= 768px) and (orientation: landscape) {
+  .hero {
+    --u: calc(100vw / 90);
+    --foot: 8rem;
+    --height: max(100svh, calc(var(--u) * 36 + var(--foot)));
+    --card: min(calc(var(--u) * 32), calc((var(--height) - var(--u) * 14) / 1.175));
+    /* Free space above and below the card. */
+    --rest: calc((var(--height) - var(--card) * 1.175) / 2);
+    /* The capital letters start at the top edge of the card. */
+    --top: calc(var(--rest) - var(--u));
+  }
+
+  /* In the middle between the menu and the buttons, next to the text. */
+  .photo {
+    top: calc(var(--rest) + var(--u) * 0.5);
+    left: calc(var(--u) * 7.5);
+  }
+
+  .copy {
+    left: var(--text);
+  }
+
+
+  .title {
+    font-size: clamp(44px, calc(var(--u) * 8.75), 200px);
+  }
+
+  .line {
+    width: max-content;
+  }
+
+  .lead {
+    width: calc(var(--u) * 24);
+    max-width: none;
+    margin-top: calc(var(--u) * 2);
+  }
+
+  /* The buttons end at the bottom edge of the card, on the left edge of the text. */
+  .actions {
+    position: absolute;
+    bottom: calc(var(--rest) - var(--u) * 0.5 - 2.5rem);
+    left: calc(var(--text) - 2.5rem);
+  }
+
+  /* At the left edge of the page. */
+  .time {
+    position: absolute;
+    z-index: 1;
+    top: var(--top);
+    left: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: calc(var(--u) * 10);
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+    white-space: pre;
+  }
+}
+
+/* Phones on their side. */
+@media (width >= 768px) and (width < 992px) and (orientation: landscape) {
+  .hero {
+    --height: max(100svh, 20rem);
+  }
+
+  .title {
+    font-size: clamp(40px, calc(var(--u) * 6.5), 200px);
+  }
+
+  .bottom {
+    bottom: 1rem;
+  }
+
+  .actions {
+    bottom: calc(var(--rest) - var(--u) * 0.5 - 1rem);
+    gap: 0.5rem;
+  }
+
+  .actions > a {
+    gap: 0.75rem;
+    padding-inline: 1rem;
+  }
+
+  .lead {
+    width: calc(var(--u) * 36);
+    font-size: 14px;
+  }
+
+  .time {
+    display: none;
+  }
+}
+
+/* From here 1rem is the unit, and it stops growing at 1920px. */
+@media (width >= 992px) and (orientation: landscape) {
+  .hero {
+    --u: 1rem;
+  }
+}

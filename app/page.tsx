@@ -1,25 +1,32 @@
-import { Contact } from "@/components/home/Contact";
-import { Doors } from "@/components/home/Doors";
-import { Hero } from "@/components/home/Hero";
-import { HowWeWork } from "@/components/home/HowWeWork";
-import { LiveDemo } from "@/components/home/LiveDemo";
-import { Projects } from "@/components/home/Projects";
-import { Services } from "@/components/home/Services";
-import { ScrollLine } from "@/components/shared/ScrollLine";
-import { SectionsWhenIdle } from "@/components/shared/SectionsWhenIdle";
+import { Effects } from "@/components/Effects";
+import { About } from "@/components/sections/About";
+import { Footer } from "@/components/sections/Footer";
+import { Hero } from "@/components/sections/Hero";
+import { Menu } from "@/components/sections/Menu";
+import { Process } from "@/components/sections/Process";
+import { Stack } from "@/components/sections/Stack";
+import { Standards } from "@/components/sections/Standards";
+import { Used } from "@/components/sections/Used";
+import { Work } from "@/components/sections/Work";
 
-export default function Home() {
+export default function Page() {
   return (
-    <main id="main" className="relative isolate">
-      <ScrollLine />
-      <Hero />
-      <Doors />
-      <Services />
-      <LiveDemo />
-      <Projects />
-      <HowWeWork />
-      <Contact />
-      <SectionsWhenIdle />
-    </main>
+    <>
+      <a href="#main" className="skip-link label">
+        Skip to content
+      </a>
+      <Menu />
+      <main id="main" tabIndex={-1}>
+        <Hero />
+        <About />
+        <Work />
+        <Process />
+        <Stack />
+        <Standards />
+        <Used />
+      </main>
+      <Footer />
+      <Effects />
+    </>
   );
 }

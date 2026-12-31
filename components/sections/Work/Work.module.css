@@ -1,0 +1,62 @@
+/* ---------------- Picture hover ---------------- */
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .mask {
+    clip-path: inset(0%);
+    transition: clip-path 0.8s var(--ease-expo);
+  }
+
+  .zoom {
+    transition: transform 0.8s var(--ease-expo);
+  }
+
+  .card:is(:hover, :focus-visible) .mask {
+    clip-path: inset(2%);
+    transition-duration: 1.5s;
+  }
+
+  .card:is(:hover, :focus-visible) .zoom {
+    transform: scale(1.05);
+    transition-duration: 1.5s;
+  }
+}
+
+/* ---------------- Tilted picture of the rows ---------------- */
+
+/* RowPicture moves this holder with the mouse. */
+.follow {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: calc(66% - 8.75rem);
+  width: 17.5rem;
+  height: 23.125rem;
+  pointer-events: none;
+}
+
+/* Only for a mouse. Hidden, but with a size, it would make a phone page too wide. */
+@media (width < 768px), (pointer: coarse), (scripting: none) {
+  .follow {
+    display: none;
+  }
+}
+
+.frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: clip;
+  visibility: hidden;
+  transform: rotate(-15deg);
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+}

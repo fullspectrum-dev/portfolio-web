@@ -1,0 +1,17 @@
+/* Two lines at every width: the longer one is 5.2em wide. */
+.headline {
+  white-space: nowrap;
+
+  @media (width >= 768px) and (width < 992px) {
+    font-size: calc((100vw - 5rem) / 5.3);
+  }
+}
+
+/* One line at every width: the address is 11.6em wide. */
+.email {
+  white-space: nowrap;
+
+  @media (width < 768px) {
+    font-size: min(2rem, calc((100vw - 2rem) / 11.8));
+  }
+}

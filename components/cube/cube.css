@@ -1,0 +1,227 @@
+/* The cover shows only while <html> has data-intro. The first script in <head> sets it, so without
+   JavaScript there is no loader. The times here are the same as in timing.ts. */
+
+.cube-loader,
+.cube-flight,
+.cube-turn {
+  display: none;
+}
+
+/* -------------------------------------------------------------- loader */
+
+html[data-intro] .cube-loader {
+  position: fixed;
+  z-index: 90;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* Covers the page while the browser has not read the end of the HTML yet. */
+html[data-intro="wait"]::before {
+  content: "";
+  position: fixed;
+  z-index: 89;
+  inset: 0;
+  background-color: var(--color-paper);
+}
+
+/* No scroll under the cover. The place of the scrollbar stays, so nothing moves sideways. */
+html[data-intro="wait"],
+html[data-intro="run"] {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+  background-color: var(--color-paper);
+}
+
+/* While the page script is not here, CSS takes the cover away by itself. */
+html[data-intro="wait"]::before,
+html[data-intro="wait"] .cube-loader {
+  animation: cube-leave 0.6s linear 3.35s both;
+}
+
+html[data-intro="fly"] .cube-loader,
+html[data-intro="fade"] .cube-loader {
+  pointer-events: none;
+}
+
+@keyframes cube-leave {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.cube-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 256px;
+}
+
+.cube-drawing {
+  width: 100%;
+  margin-block: 1.5rem;
+  aspect-ratio: 1;
+  overflow: visible;
+}
+
+/* The drawing starts empty, and the script draws it. */
+html[data-intro="wait"] .cube-drawing,
+html[data-intro="fly"] .cube-drawing {
+  visibility: hidden;
+}
+
+.cube-percent {
+  font-variant-numeric: tabular-nums;
+}
+
+.cube-track {
+  width: 100%;
+  height: 2px;
+  margin-top: 0.75rem;
+  background-color: var(--color-paper-line);
+}
+
+.cube-bar {
+  display: block;
+  height: 100%;
+  background-color: var(--color-orange);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* -------------------------------------------------------------- flight */
+
+html[data-intro="fly"] .cube-flight {
+  position: fixed;
+  z-index: 91;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 256px;
+  height: 256px;
+  overflow: visible;
+  transform-origin: 0 0;
+  color: var(--color-ink);
+  pointer-events: none;
+}
+
+/* The real logo takes over in the frame in which data-intro goes away. */
+html[data-intro="fly"] #menu-logo {
+  visibility: hidden;
+}
+
+/* ------------------------------------------------------- phones, touch */
+
+/* At most 0.6s, and only CSS: the page script may come later than that. */
+@property --cube-count {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@media (max-width: 767px), (pointer: coarse) {
+  html[data-intro]::before,
+  html[data-intro] .cube-loader {
+    animation: cube-leave 0.25s linear 0.35s both;
+  }
+
+  html[data-intro="wait"] .cube-drawing {
+    visibility: visible;
+  }
+
+  .cube-percent {
+    font-size: 0;
+  }
+
+  .cube-percent::after {
+    content: counter(cube) "%";
+    counter-reset: cube var(--cube-count);
+    font-size: clamp(26px, 2rem, 74px);
+  }
+
+  html[data-intro] .cube-percent::after {
+    animation: cube-count 0.3s linear both;
+  }
+
+  html[data-intro] .cube-bar {
+    animation: cube-fill 0.3s linear both;
+  }
+}
+
+@keyframes cube-count {
+  to {
+    --cube-count: 100;
+  }
+}
+
+@keyframes cube-fill {
+  to {
+    transform: none;
+  }
+}
+
+/* ---------------------------------------------------------- logo turn */
+
+#menu-logo {
+  position: relative;
+}
+
+.cube-turn {
+  position: absolute;
+  overflow: visible;
+}
+
+#menu-logo[data-turning] > img {
+  visibility: hidden;
+}
+
+#menu-logo[data-turning] > .cube-turn {
+  display: block;
+}
+
+/* ------------------------------------------------------------- cursor */
+
+.cube-cursor,
+.cube-label {
+  position: fixed;
+  z-index: 80;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cube-cursor {
+  width: 100%;
+  height: 100%;
+  color: var(--color-paper);
+  transition: color 0.3s;
+}
+
+.cube-cursor[data-on="light"] {
+  color: var(--color-ink);
+}
+
+.cube-label > span {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  white-space: nowrap;
+}
+
+.cube-label[data-on="dark"] > span {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.cube-label[data-label="row"] > [data-for="row"],
+.cube-label[data-label="drag"] > [data-for="drag"] {
+  display: flex;
+}

@@ -1,0 +1,114 @@
+.button {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: max(3rem, 44px);
+  padding: 0 1.5rem;
+  border: 1px solid;
+  white-space: nowrap;
+}
+
+.button[data-variant="primary"] {
+  background-color: var(--color-orange);
+  border-color: var(--color-orange);
+  color: var(--color-ink);
+}
+
+/* An orange button on the orange section needs an edge. */
+[data-theme="accent"] .button[data-variant="primary"] {
+  border-color: var(--color-ink);
+}
+
+.button[data-variant="outline"] {
+  border-color: var(--fg);
+  color: var(--fg);
+  transition: color 0.6s var(--ease-expo);
+}
+
+.button[data-variant="inverse"] {
+  background-color: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-orange);
+}
+
+/* Only the outline button fills. */
+.fill {
+  display: none;
+}
+
+.button[data-variant="outline"] .fill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: block;
+  background-color: var(--fg);
+  transform: scaleX(0);
+  /* In from the left, out to the right. */
+  transform-origin: right;
+  transition: transform 0.6s var(--ease-expo);
+}
+
+.arrows {
+  position: relative;
+  overflow: clip;
+  flex: none;
+  font-size: max(1rem, 14px);
+}
+
+.arrows > span {
+  display: block;
+  transition: transform 0.8s var(--ease-expo);
+}
+
+.arrows > span + span {
+  position: absolute;
+  inset: 0;
+  transform: translateX(-110%);
+}
+
+/* ------------------------------------------------ hover and keyboard focus */
+
+.button:focus-visible {
+  &[data-variant="outline"] {
+    color: var(--surface);
+  }
+
+  .fill {
+    transform: none;
+    transform-origin: left;
+  }
+
+  .arrows > span {
+    transform: translateX(110%);
+  }
+
+  .arrows > span + span {
+    transform: none;
+  }
+}
+
+/* A finger leaves the hover state behind, so this is for a mouse only. */
+@media (hover: hover) {
+  .button:hover {
+    &[data-variant="outline"] {
+      color: var(--surface);
+    }
+
+    .fill {
+      transform: none;
+      transform-origin: left;
+    }
+
+    .arrows > span {
+      transform: translateX(110%);
+    }
+
+    .arrows > span + span {
+      transform: none;
+    }
+  }
+}

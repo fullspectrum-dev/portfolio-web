@@ -1,139 +1,389 @@
 @import "tailwindcss";
 
-:root {
-  --night: #101329;
-  --night-2: #191d3a;
-  --rice: #f4f2ec;
-  --haze: #a9abc6;
-  --marigold: #ffb21a;
-  --kumkum: #ff4b33;
+/* ------------------------------------------------------------------ */
+/* Tokens                                                              */
+/* ------------------------------------------------------------------ */
 
-  --gutter: clamp(1.25rem, 4.5vw, 5rem);
-  --section: clamp(6rem, 13vw, 13rem);
-  --ease-line: cubic-bezier(0.65, 0, 0.25, 1);
-  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+@theme {
+  /* Only these colours exist. The default palette, radii and shadows are off. */
+  --color-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+
+  --color-ink: #0d0d0b;
+  --color-ink-raised: #161613;
+  --color-ink-line: #24231f;
+  --color-ink-secondary: #3a3934;
+  --color-ink-muted: #6e6c64;
+  --color-paper: #efede7;
+  --color-paper-raised: #e4e1d9;
+  --color-paper-line: #d3d0c7;
+  --color-paper-secondary: #b4b1a8;
+  --color-paper-muted: #8f8c83;
+  --color-orange: #ff4f1f;
+  --color-orange-subtle: #ffb59e;
+
+  /* Same steps as the fluid html size below. No prefix = phone. */
+  --breakpoint-*: initial;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 992px;
+
+  /* 1 step = 4px at 1440. Use 1 2 3 4 5 6 8 10 12 16 20 24 32 40. */
+  --spacing: 0.25rem;
+
+  --ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
 }
 
 @theme inline {
-  --color-*: initial;
-  --color-night: var(--night);
-  --color-night-2: var(--night-2);
-  --color-rice: var(--rice);
-  --color-haze: var(--haze);
-  --color-marigold: var(--marigold);
-  --color-kumkum: var(--kumkum);
-  --color-transparent: transparent;
-  --color-current: currentColor;
-  --font-head: var(--font-bricolage);
-  --font-sans: var(--font-hind);
+  --font-sans: var(--font-geist), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+
+  /* These follow the nearest data-theme: bg-surface, text-fg, border-line ... */
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-fg-secondary: var(--fg-secondary);
+  --color-fg-muted: var(--fg-muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
 }
+
+/* ------------------------------------------------------------------ */
+/* Themes                                                              */
+/* ------------------------------------------------------------------ */
 
 @layer base {
-  html {
-    background: var(--night);
-    color-scheme: dark;
-    -webkit-text-size-adjust: 100%;
+  :root,
+  [data-theme="dark"] {
+    --surface: var(--color-ink);
+    --fg: var(--color-paper);
+    --fg-secondary: var(--color-paper-secondary);
+    --fg-muted: var(--color-paper-muted);
+    --line: var(--color-ink-line);
+    --accent: var(--color-orange);
+    --focus: var(--color-orange);
   }
-  body {
-    font-family: var(--font-hind), system-ui, sans-serif;
-    font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: clip;
-  }
-  h1, h2, h3 {
-    font-family: var(--font-bricolage), system-ui, sans-serif;
-    font-weight: 750;
-    letter-spacing: -0.035em;
-    line-height: 0.95;
-    text-wrap: balance;
-  }
-  :focus-visible {
-    outline: 3px solid var(--focus);
-    outline-offset: 4px;
-    border-radius: 4px;
-  }
-  ::selection { background: var(--marigold); color: var(--night); }
-  button { cursor: pointer; }
-}
 
-@layer components {
-  /* Surfaces: each sets its own text, quiet text, focus and kolam colours. */
-  .on-night, body {
-    --fg: var(--rice); --quiet: var(--haze); --focus: var(--marigold);
-    --kolam-line: var(--marigold); --kolam-dot: var(--kumkum);
-    --btn-bg: var(--marigold); --btn-fg: var(--night);
+  [data-theme="default"] {
+    --surface: var(--color-paper);
+    --fg: var(--color-ink);
+    --fg-secondary: var(--color-ink-secondary);
+    --fg-muted: var(--color-ink-muted);
+    --line: var(--color-paper-line);
+    --accent: var(--color-orange);
+    --focus: var(--color-ink);
+  }
+
+  [data-theme="raised"] {
+    --surface: var(--color-paper-raised);
+    --fg: var(--color-ink);
+    --fg-secondary: var(--color-ink-secondary);
+    /* ink-muted is under 4.5:1 on this background. */
+    --fg-muted: var(--color-ink-secondary);
+    --line: var(--color-paper-line);
+    --accent: var(--color-orange);
+    --focus: var(--color-ink);
+  }
+
+  /* Text on orange is always ink. */
+  [data-theme="accent"] {
+    --surface: var(--color-orange);
+    --fg: var(--color-ink);
+    --fg-secondary: var(--color-ink);
+    --fg-muted: var(--color-ink);
+    --line: var(--color-ink);
+    --accent: var(--color-ink);
+    --focus: var(--color-ink);
+  }
+
+  [data-theme] {
+    background-color: var(--surface);
     color: var(--fg);
   }
-  .on-marigold {
-    --fg: var(--night); --quiet: var(--night); --focus: var(--night);
-    --kolam-line: var(--night); --kolam-dot: var(--kumkum);
-    --btn-bg: var(--night); --btn-fg: var(--rice);
-    background: var(--marigold); color: var(--fg); color-scheme: light;
-  }
-  .on-rice {
-    --fg: var(--night); --quiet: color-mix(in oklab, var(--night) 78%, var(--rice)); --focus: var(--night);
-    --kolam-line: var(--night); --kolam-dot: var(--kumkum);
-    --btn-bg: var(--night); --btn-fg: var(--rice);
-    background: var(--rice); color: var(--fg); color-scheme: light;
-  }
+}
 
-  .wrap { padding-inline: var(--gutter); width: 100%; }
-  .section { position: relative; padding-block: var(--section); }
+/* The visitor's choice (components/theme). The orange section stays as it is. */
+html[data-mode="light"] {
+  color-scheme: light;
+}
 
-  /* Skipped until SectionsWhenIdle marks them ready. Not when a link like /#contact needs the real heights. */
-  @media (scripting: enabled) {
-    main:not(:has(:target)) > [data-section]:not([data-section="hero"], [data-ready]) {
-      content-visibility: auto;
-      contain-intrinsic-size: auto 60rem;
+html[data-mode="light"],
+html[data-mode="light"] [data-theme="dark"] {
+  --surface: var(--color-paper-raised);
+  --fg: var(--color-ink);
+  --fg-secondary: var(--color-ink-secondary);
+  --fg-muted: var(--color-ink-secondary);
+  --line: var(--color-paper-line);
+  --focus: var(--color-ink);
+}
+
+html[data-mode="dark"] {
+  color-scheme: dark;
+}
+
+html[data-mode="dark"] [data-theme="default"],
+html[data-mode="dark"] [data-theme="raised"] {
+  --surface: var(--color-ink);
+  --fg: var(--color-paper);
+  --fg-secondary: var(--color-paper-secondary);
+  --fg-muted: var(--color-paper-muted);
+  --line: var(--color-ink-line);
+  --focus: var(--color-orange);
+}
+
+/* These stand out from their neighbours by one step. */
+html[data-mode="dark"] [data-theme="raised"],
+html[data-mode="dark"] [data-used-card] {
+  --surface: var(--color-ink-raised);
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  /* The whole page scales with the window: 1rem = 16px at 1440px. */
+  html {
+    font-size: calc(clamp(320px, 100vw, 560px) / 24.375);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    @media (width >= 768px) {
+      font-size: calc(clamp(768px, 100vw, 991px) / 48);
+    }
+
+    @media (width >= 992px) {
+      font-size: calc(clamp(992px, 100vw, 1920px) / 90);
     }
   }
 
-  /* Type. font-stretch 75% to 100% is the width axis of Bricolage. */
-  .type-giant, .type-large, .type-medium {
-    font-family: var(--font-bricolage), system-ui, sans-serif;
-    font-weight: 780;
-    letter-spacing: -0.045em;
-    line-height: 0.92;
-  }
-  .type-giant { font-size: clamp(3rem, 11vw, 12rem); font-stretch: 82%; }
-  .type-large { font-size: clamp(2.5rem, 6.6vw, 7rem); font-stretch: 88%; }
-  .type-medium { font-size: clamp(1.5rem, 2.4vw, 2.5rem); letter-spacing: -0.025em; line-height: 1.08; }
-  .quiet { color: var(--quiet); }
+  body {
+    background-color: var(--surface);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: clamp(14px, 1rem, 23px);
+    line-height: 1.5;
 
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center;
-    min-height: 3.5rem; padding: 0.5rem 1.6rem;
-    border: 2px solid var(--btn-bg); border-radius: 12px;
-    background: var(--btn-bg); color: var(--btn-fg);
-    font-weight: 600; line-height: 1.2; text-align: center;
-    transition: transform 0.2s var(--ease-out);
-  }
-  .btn:hover { transform: translateY(-2px); }
-  .btn:active { transform: translateY(1px); }
-  .btn-quiet { background: transparent; color: var(--fg); border-color: currentColor; }
-  .link {
-    text-decoration: underline; text-decoration-thickness: 2px;
-    text-underline-offset: 0.25em; text-decoration-color: var(--kolam-line);
+    @media (width >= 768px) {
+      font-size: clamp(14px, 1.0625rem, 23px);
+    }
   }
 
-  .kolam { display: block; width: 100%; height: auto; overflow: visible; }
-  .kolam-line { fill: none; stroke: var(--kolam-line); stroke-linecap: round; stroke-linejoin: round; }
-  .kolam-dot { fill: var(--kolam-dot); }
-  .kolam-draw .kolam-line {
-    stroke-dasharray: 1;
-    animation: draw-line var(--draw-time, 2.4s) var(--ease-line) both;
+  ::selection {
+    background-color: var(--color-orange);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      transition-delay: 0s !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
-@keyframes draw-line { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+/* ------------------------------------------------------------------ */
+/* Type                                                                */
+/* ------------------------------------------------------------------ */
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-delay: 0s !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+@utility display-xl {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(44px, 4rem, 200px);
+  line-height: 1.08;
+  letter-spacing: -0.06em;
+  @media (width >= 768px) {
+    font-size: clamp(44px, 9.25rem, 200px);
+  }
+}
+
+@utility display-l {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(36px, 3.5rem, 152px);
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  @media (width >= 768px) {
+    font-size: clamp(36px, 7rem, 152px);
+  }
+}
+
+@utility h1 {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(30px, 2.5rem, 98px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  @media (width >= 768px) {
+    font-size: clamp(30px, 4.5rem, 98px);
+  }
+}
+
+@utility h2 {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(26px, 2rem, 74px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  @media (width >= 768px) {
+    font-size: clamp(26px, 3.375rem, 74px);
+  }
+}
+
+@utility h3 {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(20px, 1.375rem, 38px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  @media (width >= 768px) {
+    font-size: clamp(20px, 1.75rem, 38px);
+  }
+}
+
+@utility body-l {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(16px, 1.125rem, 30px);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  @media (width >= 768px) {
+    font-size: clamp(16px, 1.375rem, 30px);
+  }
+}
+
+@utility body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(14px, 1rem, 23px);
+  line-height: 1.5;
+  letter-spacing: 0;
+  @media (width >= 768px) {
+    font-size: clamp(14px, 1.0625rem, 23px);
+  }
+}
+
+@utility small {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: clamp(13px, 0.875rem, 19px);
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+@utility label {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: clamp(11px, 0.6875rem, 15px);
+  line-height: 1.3;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@utility number {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-variant-numeric: slashed-zero;
+  font-size: clamp(36px, 3.5rem, 152px);
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  @media (width >= 768px) {
+    font-size: clamp(36px, 7rem, 152px);
+  }
+}
+
+/* The serif accent words. Size comes from the parent. */
+@utility accent-word {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* ------------------------------------------------------------------ */
+/* Layout                                                              */
+/* ------------------------------------------------------------------ */
+
+/* Page side margin: 40px, phone 16px. */
+@utility page-x {
+  padding-inline: 1rem;
+  @media (width >= 768px) {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* Section padding top and bottom: 160px, phone 96px. */
+@utility section-y {
+  padding-block: 6rem;
+  @media (width >= 768px) {
+    padding-block: 10rem;
+  }
+}
+
+/* 4 equal columns with a 20px gap, on every width. */
+@utility grid-main {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+/* Column 1 and columns 2 to 4. On phones both take the full row. */
+@utility col-label {
+  grid-column: 1 / -1;
+  @media (width >= 768px) {
+    grid-column: 1 / 2;
+  }
+}
+
+@utility col-content {
+  grid-column: 1 / -1;
+  @media (width >= 768px) {
+    grid-column: 2 / -1;
+  }
+}
+
+/* Makes the clickable area of a small link or button at least 44 x 44px. */
+@utility tap {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+}
+
+@utility skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 1.5rem;
+  background-color: var(--color-orange);
+  color: var(--color-ink);
+  transform: translateY(-200%);
+  &:focus {
+    transform: none;
+    outline: 2px solid var(--color-paper);
+    outline-offset: 3px;
   }
 }

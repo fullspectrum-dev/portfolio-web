@@ -1,0 +1,38 @@
+/* Start states. JavaScript sets data-wait, so without it nothing is hidden. */
+[data-wait]:not([data-reveal="group"]),
+[data-reveal="group"][data-wait] > * {
+  opacity: 0;
+}
+
+/* Lenis moves the page itself. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.motion-caret {
+  display: inline-block;
+  width: 1px;
+  height: 1.1em;
+  margin-left: 0.25em;
+  vertical-align: text-bottom;
+  background-color: currentColor;
+}
+
+[data-running] > .motion-caret {
+  animation: motion-blink 1.06s steps(1) infinite;
+}
+
+@keyframes motion-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.motion-swap {
+  display: inline-grid;
+}
+
+.motion-swap > * {
+  grid-area: 1 / 1;
+}

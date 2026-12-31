@@ -1,0 +1,309 @@
+/* ---------------- Steps: normal list (base) ---------------- */
+
+.track {
+  margin-block: 6rem;
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.small,
+.steps {
+  grid-column: 1 / -1;
+}
+
+.numbers,
+.shape {
+  display: none;
+}
+
+.step {
+  display: grid;
+  gap: 1.25rem;
+  padding-block: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.step:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.head {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+}
+
+.meta {
+  display: grid;
+  align-content: start;
+  gap: 1.5rem;
+}
+
+.tools {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+}
+
+@media (width >= 768px) {
+  .track[data-mode="list"] .small {
+    grid-column: 1 / 2;
+    padding-top: 2rem;
+  }
+
+  .track[data-mode="list"] .steps {
+    grid-column: 2 / -1;
+  }
+
+  .track[data-mode="list"] .step {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .track[data-mode="list"] .head {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (width >= 992px) {
+  .track {
+    margin-block: 10rem;
+  }
+
+  .track[data-mode="list"] .step {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .track[data-mode="list"] .head {
+    grid-column: auto;
+  }
+}
+
+/* ---------------- Steps: pinned stage ---------------- */
+
+.track[data-mode="pinned"] {
+  height: 500vh;
+  height: 500svh;
+}
+
+.track[data-mode="pinned"] .stage {
+  position: sticky;
+  top: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  grid-template-rows: auto minmax(max(14rem, 220px), 1fr) auto;
+  padding-block: 4.5rem 1.5rem;
+}
+
+/* Number with an upright bar, one under the other. */
+.track[data-mode="pinned"] .numbers {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  grid-column: 1 / 2;
+}
+
+.number {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 40px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.bar {
+  position: relative;
+  flex: none;
+  align-self: stretch;
+  width: 4px;
+}
+
+.bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--fg);
+  opacity: 0.2;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  background-color: var(--fg);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.6s cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+.number[data-filled="true"] .fill {
+  transform: none;
+}
+
+.track[data-mode="pinned"] .shape {
+  display: block;
+  grid-column: 2 / -1;
+}
+
+/* All steps share one cell, so the stage is as tall as the longest step. */
+.track[data-mode="pinned"] .steps {
+  display: grid;
+}
+
+.track[data-mode="pinned"] .step {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 0;
+  border: 0;
+}
+
+/* Opacity and not visibility: screen readers can read all steps in order. */
+.track[data-mode="pinned"] .step[data-active="false"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.track[data-mode="pinned"] .stepNo {
+  display: none;
+}
+
+.track[data-mode="pinned"] .meta {
+  flex: 1;
+  grid-template-rows: auto 1fr;
+  gap: 1rem;
+}
+
+.track[data-mode="pinned"] .tools {
+  align-self: end;
+}
+
+@media (width >= 992px) {
+  .track[data-mode="pinned"] .stage {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    padding-block: 6rem 2.5rem;
+  }
+
+  .track[data-mode="pinned"] .small {
+    grid-area: 1 / 1;
+  }
+
+  .track[data-mode="pinned"] .numbers {
+    grid-area: 3 / 1;
+    flex-direction: row;
+    gap: 0.5rem;
+  }
+
+  .number {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-end;
+    min-height: 44px;
+  }
+
+  .bar {
+    width: auto;
+    height: 4px;
+  }
+
+  .fill {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  .track[data-mode="pinned"] .shape {
+    grid-area: 1 / 2 / 4 / 4;
+  }
+
+  .track[data-mode="pinned"] .steps {
+    grid-area: 1 / 4 / 4 / 5;
+  }
+
+  .track[data-mode="pinned"] .step {
+    gap: 1.5rem;
+  }
+}
+
+/* ---------------- Proof ---------------- */
+
+.proof {
+  row-gap: 3rem;
+}
+
+.proofTitle,
+.proofItems,
+.proof .cta {
+  grid-column: 1 / -1;
+}
+
+.proofItems {
+  display: grid;
+  gap: 2rem 1.25rem;
+}
+
+.proofItem {
+  display: grid;
+  align-content: space-between;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.proof .cta {
+  align-items: flex-end;
+  min-height: 9rem;
+  padding: 1.5rem;
+  white-space: normal;
+}
+
+.cta :global([data-btn-label]) {
+  text-transform: none;
+}
+
+.cta :global([data-btn-label]) + span {
+  font-size: 1.75rem;
+}
+
+@media (width >= 768px) {
+  .proofTitle,
+  .proofItems {
+    grid-column: 2 / -1;
+  }
+
+  .proofItems {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .proof .proofNumber {
+    font-size: 5rem;
+  }
+
+  .proof .cta {
+    grid-column: 2 / -1;
+  }
+}
+
+@media (width >= 992px) {
+  .proof {
+    row-gap: 8rem;
+  }
+
+  .proofTitle,
+  .proofItems {
+    grid-column: 2 / 4;
+  }
+
+  .proof .proofNumber {
+    font-size: clamp(36px, 7rem, 152px);
+  }
+
+  .proof .cta {
+    grid-area: 1 / 4 / 3 / 5;
+  }
+}

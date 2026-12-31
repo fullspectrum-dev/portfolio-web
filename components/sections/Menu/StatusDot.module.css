@@ -1,0 +1,27 @@
+@media (prefers-reduced-motion: no-preference) {
+  .ring {
+    animation:
+      grow 1.8s var(--ease-expo) infinite,
+      fade 1.8s linear infinite;
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: none;
+  }
+
+  to {
+    transform: scale(2.8);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
